@@ -69,9 +69,21 @@ const AnimatedSFSymbol = Animated.createAnimatedComponent(SFSymbol);
 
 ## Props
 
-### name
+### name (optional)
 
-The symbol name you want to display, can be seen in the [SF Symbols application](https://developer.apple.com/sf-symbols/).
+The SF Symbol name you want to display, as seen in the [SF Symbols application](https://developer.apple.com/sf-symbols/). Resolved via `[UIImage systemImageNamed:]` only.
+
+> **Note:** `name` no longer falls back to a bundled image asset of the same name. If you relied on that to render a custom image, use the new [`source`](#source-optional) prop instead. This avoids accidental collisions between SF Symbol names and bundled asset names (which silently rendered the wrong image) and a main-thread bundle scan in release builds — see [#32](https://github.com/birkir/react-native-sfsymbols/issues/32).
+
+### source (optional)
+
+The name of a bundled image asset to display instead of an SF Symbol, resolved via `[UIImage imageNamed:]`. Use this for custom (non-SF-Symbol) images:
+
+```jsx
+<SFSymbol source="my-custom-asset" size={16} style={{ width: 16, height: 16 }} />
+```
+
+If both `source` and `name` are provided, `source` takes precedence.
 
 ### color (optional)
 

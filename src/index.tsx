@@ -57,7 +57,19 @@ export type SymbolResizeMode =
   | "stretch";
 
 export interface SFSymbolProps {
-  name: string;
+  /**
+   * SF Symbol system name, e.g. `"heart.fill"`. Resolved via
+   * `[UIImage systemImageNamed:]` only — it no longer falls back to a bundled
+   * image asset of the same name. Use `source` for custom bundled images.
+   */
+  name?: string;
+  /**
+   * Optional bundled image asset name, resolved via `[UIImage imageNamed:]`.
+   * Use this for custom images instead of overloading `name`, so SF Symbol
+   * names can never collide with bundled assets (which silently rendered the
+   * wrong image) or trigger a main-thread bundle scan in release builds. See #32.
+   */
+  source?: string;
   color?: ColorValue;
   style?: StyleProp<ViewStyle>;
   size?: number;
@@ -69,7 +81,7 @@ export interface SFSymbolProps {
 
 type NativeSFSymbolProps = Omit<SFSymbolProps, "color" | "name"> & {
   iconColor?: ProcessedColorValue | null;
-  systemName: string;
+  systemName?: string;
 };
 
 const RNSFSymbol = requireNativeComponent<NativeSFSymbolProps>("RNSfsymbols");

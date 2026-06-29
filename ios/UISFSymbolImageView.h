@@ -11,6 +11,7 @@
 @property (strong, nonatomic) UIColor *iconColor;
 @property (assign) UIViewContentMode resizeMode;
 @property (strong, nonatomic) NSString *systemName;
+@property (strong, nonatomic) NSString *source;
 
 -(void)updateImage;
 

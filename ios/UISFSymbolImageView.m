@@ -41,8 +41,19 @@
     }
 
     UIImageSymbolConfiguration *configuration = [UIImageSymbolConfiguration configurationWithPointSize:size weight:weight scale:scale];
-    UIImage *image = [UIImage imageNamed:_systemName inBundle:NULL withConfiguration:configuration];
-    if(!image) {
+
+    // Resolve the image without overloading `name`:
+    //  - `source` (optional) is an explicit bundled image asset, via imageNamed:.
+    //  - `name` is an SF Symbol, via systemImageNamed: ONLY.
+    // Previously `name` was passed to imageNamed: first, which (in release builds,
+    // where assets are in the bundle) scanned the bundle on the main thread and
+    // could return an unrelated asset whose name collided with the symbol name.
+    // See https://github.com/birkir/react-native-sfsymbols/issues/32.
+    UIImage *image = nil;
+    if (_source != nil) {
+      image = [UIImage imageNamed:_source inBundle:NULL withConfiguration:configuration];
+    }
+    if (image == nil && _systemName != nil) {
       image = [UIImage systemImageNamed:_systemName withConfiguration:configuration];
     }
     

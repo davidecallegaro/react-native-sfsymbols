@@ -32,6 +32,12 @@ RCT_CUSTOM_VIEW_PROPERTY(systemName, NSString, UISFSymbolImageView)
   [view updateImage];
 }
 
+RCT_CUSTOM_VIEW_PROPERTY(source, NSString, UISFSymbolImageView)
+{
+  [view setSource:json];
+  [view updateImage];
+}
+
 RCT_CUSTOM_VIEW_PROPERTY(size, Number, UISFSymbolImageView)
 {
   [view setSize:json];
